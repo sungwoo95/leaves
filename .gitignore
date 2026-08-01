@@ -8,7 +8,9 @@ node_modules
 #confidential
 .env
 *.pem
-*.json
+serviceAccountKey.json
+*-key.json
+*.credentials.json
 
 # testing
 coverage
@@ -16,6 +18,9 @@ coverage
 # production
 build
 dist
+
+# claude code (settings.json은 공유, settings.local.json은 개인 설정)
+.claude/settings.local.json
 
 # misc
 .DS_Store
