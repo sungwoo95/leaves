@@ -82,17 +82,33 @@ git config core.hooksPath .githooks
 따라서 타입 에러가 나오면 tsconfig 문제가 아니라 **방금 넣은 변경 때문**이라고 보면 된다.
 둘 다 `strict: true`다.
 
-### 2. 프론트/백 타입은 손으로 복제되어 있다 — 항상 양쪽을 함께 수정
+### 2. 공유 타입은 `sharedTypes.ts` 한 파일로 모여 있다
 
-`leavesback/src/types.ts`와 `leavesfront/src/types.tsx`에 아래 심볼이 **각각 따로**
-정의되어 있다. 공유 패키지가 아니다.
+프론트/백이 WebSocket으로 주고받는 13개 심볼(`WsMessageType`, `NodeData`, `Edge`,
+`Directory`, `DeleteLeafData` 등)은 아래 두 파일에 **완전히 같은 내용**으로 존재한다.
 
-`WsMessageType` · `NodeData` · `NodePosition` · `Node` · `Edge` · `EdgeData` ·
-`Directory` · `DirectoryType` · `DeleteCase` · `DeleteLeafData` · `IsConquer` ·
-`MyForestInfo` · `updateForestDirectoriesData`
+```
+leavesback/src/sharedTypes.ts
+leavesfront/src/sharedTypes.ts
+```
 
-한쪽만 고쳐도 양쪽 다 컴파일은 통과하고 **런타임 WebSocket 통신에서만 깨진다.**
-타입체크로 잡히지 않으므로 수정 시 반드시 두 파일을 함께 확인한다.
+각 워크스페이스의 `types.ts` / `types.tsx`는 이 파일을 `export *`로 재노출하고,
+자기만 쓰는 타입만 추가로 정의한다. 기존 import 경로(`./types`)는 그대로 동작한다.
+
+**수정 절차**: 한쪽 `sharedTypes.ts`를 고친 뒤 그 워크스페이스에서 아래를 실행한다.
+
+```
+npm run sync:shared-types
+```
+
+두 파일이 어긋난 채로 두면 `npm run typecheck`가 실패한다
+(`scripts/check-shared-types.mjs`). 한쪽만 고쳐도 tsc는 통과하고 런타임 통신에서만
+깨지던 문제를, 이 검사로 메운다.
+
+**왜 공유 패키지로 묶지 않았나.** `.github/workflows`가 `docker build ./leavesback`,
+`docker build ./leavesfront`로 **각 디렉터리를 빌드 컨텍스트로** 쓴다. 루트에 `shared/`를
+두면 두 Docker 빌드 어디에서도 보이지 않아 배포가 깨진다. 제대로 묶으려면 워크플로와
+Dockerfile을 함께 고쳐야 하므로, 배포 작업과 묶어서 진행한다.
 
 ### 3. main 브랜치에 푸시하지 않는다
 

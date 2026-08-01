@@ -32,7 +32,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit && node ../scripts/check-shared-types.mjs",
+    "sync:shared-types": "cp src/sharedTypes.ts ../leavesback/src/sharedTypes.ts"
   },
   "eslintConfig": {
     "extends": [
