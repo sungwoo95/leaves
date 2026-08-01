@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Bash(git push origin main:*)",
+      "Bash(git push origin main *)",
+      "Bash(git push --force:*)",
+      "Bash(git push --force *)",
+      "Bash(git push -f:*)",
+      "Bash(git push -f *)",
+      "Bash(git reset --hard:*)",
+      "Bash(git reset --hard *)",
+      "Bash(git clean:*)",
+      "Bash(git clean *)",
+      "Bash(docker push:*)",
+      "Bash(docker push *)",
+      "Bash(gh workflow run:*)",
+      "Bash(gh workflow run *)",
+      "Bash(gh pr merge:*)",
+      "Bash(gh pr merge *)",
+      "Bash(rm -rf:*)",
+      "Bash(rm -rf *)",
+      "Read(./**/.env)",
+      "Read(./**/.env.*)",
+      "Read(./**/*.pem)",
+      "Read(./**/serviceAccountKey.json)",
+      "Read(./**/*-key.json)"
+    ],
+    "allow": [
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git branch:*)",
+      "Bash(git show:*)",
+      "Bash(npm run build:*)",
+      "Bash(npm run typecheck:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npx prettier:*)"
+    ]
+  }
+}
